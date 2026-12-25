@@ -1,0 +1,49 @@
+{
+  "_comment": "SAMPLE taste seeds for scripts/recommend.py. Copy to taste.json (gitignored) and use your own. w = weight: 1.0 in progress or loved, 0.6 watchlist. type: tv | movie.",
+  "people": {
+    "Asha": [
+      {
+        "t": "The Twilight Zone",
+        "type": "tv",
+        "w": 1.0
+      },
+      {
+        "t": "Sherlock",
+        "type": "tv",
+        "w": 1.0
+      },
+      {
+        "t": "The Expanse",
+        "type": "tv",
+        "w": 1.0
+      },
+      {
+        "t": "Metropolis",
+        "type": "movie",
+        "w": 0.6
+      }
+    ],
+    "Ravi": [
+      {
+        "t": "Bluey",
+        "type": "tv",
+        "w": 1.0
+      },
+      {
+        "t": "Ted Lasso",
+        "type": "tv",
+        "w": 1.0
+      },
+      {
+        "t": "The Great British Bake Off",
+        "type": "tv",
+        "w": 1.0
+      },
+      {
+        "t": "His Girl Friday",
+        "type": "movie",
+        "w": 1.0
+      }
+    ]
+  }
+}

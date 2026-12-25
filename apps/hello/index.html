@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Hello Frame</title>
+<style>
+  html, body { margin: 0; background: #101418; color: #e8eef3; font-family: sans-serif; }
+  body { padding: 60px 80px; font-size: 28px; line-height: 1.5; }
+  h1 { font-size: 56px; margin: 0 0 24px; }
+  .label { color: #8fa3b3; }
+  #keys { margin-top: 24px; color: #9fd8a3; }
+</style>
+</head>
+<body>
+<h1>Hello, Frame</h1>
+<div><span class="label">User agent:</span> <span id="ua"></span></div>
+<div><span class="label">Chromium:</span> <span id="chrome"></span></div>
+<div><span class="label">Screen:</span> <span id="screen"></span></div>
+<div><span class="label">Started:</span> <span id="time"></span></div>
+<div id="keys">Press remote keys to see their codes. Back exits.</div>
+<script>
+  var ua = navigator.userAgent;
+  document.getElementById('ua').textContent = ua;
+  var m = ua.match(/Chrome\/([\d.]+)/) || ua.match(/\)\s(\d+\.\d+\.\d+\.\d+)\//);
+  document.getElementById('chrome').textContent = m ? m[1] : 'unknown';
+  document.getElementById('screen').textContent = window.innerWidth + 'x' + window.innerHeight + ' @' + window.devicePixelRatio;
+  document.getElementById('time').textContent = new Date().toString();
+  var keyNames = {};
+  try {
+    var supported = tizen.tvinputdevice.getSupportedKeys();
+    supported.forEach(function (k) {
+      keyNames[k.code] = k.name;
+      try { tizen.tvinputdevice.registerKey(k.name); } catch (err) {}
+    });
+  } catch (err) {}
+  document.addEventListener('keydown', function (e) {
+    var name = keyNames[e.keyCode] || e.key || '';
+    document.getElementById('keys').textContent = 'Last key: ' + e.keyCode + ' (' + name + ')';
+    if (e.keyCode === 10009) { // Back / Return
+      try { tizen.application.getCurrentApplication().exit(); } catch (err) {}
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+# Tizen Studio / build output
+.buildResult/
+*.wgt
+.sign/
+.tproject
+.settings/
+
+# Samsung certificates and keystores (never commit)
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.crt
+*.der
+author.xml
+distributor.xml
+certificate-profile.xml
+
+# Secrets
+.env
+.env.*
+.claude/settings.local.json
+
+# Node / tooling
+node_modules/
+dist/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Local Tizen Studio SDK install
+tools/
+build/
+
+# Tizen signing leftovers inside app folders
+.manifest.tmp
+author-signature.xml
+signature*.xml
+
+# TV network remote pairing token
+scripts/.tv-token
+scripts/.tmdb-key
+scripts/.tmdb-cache.json
+# personal watch history and TV feedback (never commit)
+scripts/history/
+# TMDB key packaged into the Guide for search (copy of scripts/.tmdb-key)
+apps/guide/key.js
+# Browser profile for scripts/watchlists.py (site sign-ins; never commit)
+scripts/.browser-profile/
+__pycache__/
+# Your household data (names, watch history, picks, addresses). Each has a committed *.sample.* twin.
+apps/guide/household.js
+apps/guide/channels.js
+apps/guide/recs.js
+apps/guide/art.js
+scripts/household.json
+scripts/taste.json

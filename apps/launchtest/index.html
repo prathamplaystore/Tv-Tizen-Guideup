@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Launch Test</title>
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; background: #0d1117; color: #e6edf3; font-family: sans-serif; overflow: hidden; }
+  #wrap { display: flex; padding: 40px 60px; height: 1000px; }
+  #left { width: 1080px; margin-right: 40px; }
+  #right { flex: 1; background: #161b22; border-radius: 14px; padding: 20px 24px; overflow: hidden; }
+  h1 { margin: 0 0 6px; font-size: 40px; }
+  .hint { font-size: 22px; color: #8b949e; margin-bottom: 18px; }
+  .row { display: flex; align-items: center; height: 54px; padding: 0 16px; border-radius: 10px; font-size: 26px; }
+  .row.sel { background: #1f2a3a; }
+  .row .name { width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row.missing .name { color: #6e7681; text-decoration: line-through; }
+  .chip { font-size: 20px; padding: 6px 14px; margin-right: 10px; border-radius: 18px; background: #21262d; color: #c9d1d9; white-space: nowrap; }
+  .chip.on { background: #2f81f7; color: #fff; }
+  #log h2 { margin: 0 0 12px; font-size: 28px; }
+  .entry { font-size: 19px; padding: 7px 0; border-bottom: 1px solid #21262d; line-height: 1.35; }
+  .ok { color: #3fb950; } .bad { color: #f85149; } .dim { color: #8b949e; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="left">
+    <h1>Launch Test</h1>
+    <div class="hint">Up/Down app · Left/Right method · OK launch · then press Back in the app and see where you land · Play/Pause clears log · Back exits</div>
+    <div id="rows"></div>
+  </div>
+  <div id="right"><div id="log"><h2>Results</h2><div id="entries"></div></div></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var OP_VIEW = 'http://tizen.org/appcontrol/operation/view';
+  var YT = 'jNQXAC9IVRw'; // "Me at the zoo", 19 s, harmless
+  var YTC = 'UCaKXVwEGd5AKuGsnf2x_baw'; // CommBoxTV channel id, for channel-page link tests
+  var NFX = '80057281';   // Netflix title id used in Samsung deep-link examples (Stranger Things, show)
+  var NFX_EP = '80077209'; // believed to be Stranger Things S1E1 episode id (unverified)
+
+  // m: list of methods. {label, open:true} | {label, op, uri, data:{KEY:[values]}}
+  var APPS = [
+    { name: 'YouTube', id: '9Ur5IzDKqV.TizenYouTube', m: [
+      { label: 'Open', open: true },
+      { label: 'PAYLOAD #play', data: { PAYLOAD: ['#play?v=' + YT] } },
+      { label: 'PAYLOAD v=', data: { PAYLOAD: ['v=' + YT] } },
+      { label: 'view URL', op: OP_VIEW, uri: 'https://www.youtube.com/watch?v=' + YT },
+      { label: 'ch #/browse', data: { PAYLOAD: ['#/browse?c=' + YTC] } },
+      { label: 'ch #browse', data: { PAYLOAD: ['#browse?c=' + YTC] } },
+      { label: 'ch /channel/', data: { PAYLOAD: ['/channel/' + YTC] } },
+      { label: 'search #/search', data: { PAYLOAD: ['#/search?q=CommBoxTV'] } } ] },
+    { name: 'Netflix', id: 'org.tizen.netflix-app', m: [
+      { label: 'Open', open: true },
+      { label: 'PAYLOAD m= (global)', data: { PAYLOAD: ['m=https://api-global.netflix.com/catalog/titles/movie/' + NFX + '&source_type=4'] } },
+      { label: 'PAYLOAD m= (api)', data: { PAYLOAD: ['m=http://api.netflix.com/catalog/titles/movie/' + NFX + '&source_type=4'] } },
+      { label: 'watch show', data: { PAYLOAD: ['m=https://www.netflix.com/watch/' + NFX + '&source_type=4'] } },
+      { label: 'watch ep', data: { PAYLOAD: ['m=https://www.netflix.com/watch/' + NFX_EP + '&source_type=4'] } },
+      { label: 'watch raw', data: { PAYLOAD: ['https://www.netflix.com/watch/' + NFX_EP] } } ] },
+    { name: 'JioHotstar', id: 'fiZNCxMH9Y.Hotstar', m: [
+      { label: 'Open', open: true },
+      { label: 'view URL', op: OP_VIEW, uri: 'https://www.hotstar.com/in' },
+      { label: 'PAYLOAD URL', data: { PAYLOAD: ['https://www.hotstar.com/in'] } } ] },
+    { name: 'Prime Video', id: 'org.tizen.primevideo', m: [
+      { label: 'Open', open: true },
+      { label: 'view URL', op: OP_VIEW, uri: 'https://www.primevideo.com' } ] },
+    { name: 'Samsung TV Plus', id: 'com.samsung.tv.tvplus', m: [{ label: 'Open', open: true }] },
+    { name: 'Experience Plus', id: 'MR1fLJV4w5.SmartTVShop', m: [{ label: 'Open', open: true }] },
+    { name: 'JioCinema', id: 'KCKrPXpbAS.JioCinema', m: [{ label: 'Open', open: true }] },
+    { name: 'ZEE5', id: 'wKDM33Rods.ZEE5', m: [{ label: 'Open', open: true }] },
+    { name: 'SonyLIV', id: 'EUKHUxrGQA.SonyLIV', m: [{ label: 'Open', open: true }] },
+    { name: 'FanCode', id: '0KIXYIdUgJ.FanCode', m: [{ label: 'Open', open: true }] },
+    { name: 'Apple TV', id: 'com.samsung.tv.aria-video', m: [{ label: 'Open', open: true }] },
+    { name: 'Crunchyroll', id: 'OGLLvqej7u.CrunchyrollWebApp', m: [{ label: 'Open', open: true }] },
+    { name: 'Stremio', id: 'IkWsFHtOY9.Stremio', m: [{ label: 'Open', open: true }] },
+    { name: 'Emby', id: 'vYmY3ACVaa.emby', m: [{ label: 'Open', open: true }] },
+    { name: 'Spotify', id: 'rJeHak5zRg.Spotify', m: [{ label: 'Open', open: true }] },
+    { name: 'Art Mode', id: 'org.tizen.art-app', m: [{ label: 'Open', open: true }] }
+  ];
+
+  var row = 0, col = 0, pending = null;
+  var LOG_KEY = 'launchtest.log';
+  var log = [];
+  try { log = JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); } catch (e) { log = []; }
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function now() { return Date.now(); }
+
+  APPS.forEach(function (a) {
+    try { tizen.application.getAppInfo(a.id); a.installed = true; } catch (e) { a.installed = false; }
+  });
+
+  function addLog(cls, text) {
+    var t = new Date();
+    var hh = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2) + ':' + ('0' + t.getSeconds()).slice(-2);
+    log.unshift({ c: cls, t: hh + '  ' + text });
+    if (log.length > 40) log.length = 40;
+    try { localStorage.setItem(LOG_KEY, JSON.stringify(log)); } catch (e) {}
+    renderLog();
+  }
+
+  function renderLog() {
+    $('entries').innerHTML = log.map(function (l) { return '<div class="entry ' + l.c + '">' + esc(l.t) + '</div>'; }).join('');
+  }
+
+  function render() {
+    $('rows').innerHTML = APPS.map(function (a, i) {
+      var chips = a.m.map(function (m, j) {
+        return '<span class="chip' + (i === row && j === col ? ' on' : '') + '">' + esc(m.label) + '</span>';
+      }).join('');
+      return '<div class="row' + (i === row ? ' sel' : '') + (a.installed ? '' : ' missing') + '"><div class="name">' + esc(a.name) + '</div>' + chips + '</div>';
+    }).join('');
+  }
+
+  function launch() {
+    var a = APPS[row], m = a.m[col];
+    var tag = a.name + ' / ' + m.label;
+    if (!a.installed) { addLog('bad', tag + ': not installed'); return; }
+    pending = { tag: tag, t0: now(), hiddenAt: 0 };
+    function ok() { addLog('ok', tag + ': launch accepted (' + (now() - pending.t0) + ' ms)'); }
+    function bad(e) { addLog('bad', tag + ': refused: ' + (e && (e.name + ' ' + e.message))); pending = null; }
+    try {
+      if (m.open) {
+        tizen.application.launch(a.id, ok, bad);
+      } else {
+        var data = [];
+        if (m.data) Object.keys(m.data).forEach(function (k) { data.push(new tizen.ApplicationControlData(k, m.data[k])); });
+        var ctl = new tizen.ApplicationControl(m.op || OP_VIEW, m.uri || null, null, null, data);
+        tizen.application.launchAppControl(ctl, a.id, ok, bad, null);
+      }
+    } catch (e) { bad(e); }
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (!pending) return;
+    if (document.hidden) {
+      pending.hiddenAt = now();
+      addLog('dim', pending.tag + ': app took over after ' + (pending.hiddenAt - pending.t0) + ' ms');
+    } else {
+      var away = pending.hiddenAt ? Math.round((now() - pending.hiddenAt) / 1000) : 0;
+      addLog('ok', pending.tag + ': returned to Launch Test after ' + away + ' s');
+      pending = null;
+    }
+  });
+
+  try { tizen.tvinputdevice.registerKey('MediaPlayPause'); } catch (e) {}
+
+  document.addEventListener('keydown', function (e) {
+    switch (e.keyCode) {
+      case 38: row = Math.max(0, row - 1); col = 0; render(); break;
+      case 40: row = Math.min(APPS.length - 1, row + 1); col = 0; render(); break;
+      case 37: col = Math.max(0, col - 1); render(); break;
+      case 39: col = Math.min(APPS[row].m.length - 1, col + 1); render(); break;
+      case 13: launch(); break;
+      case 10252: log = []; try { localStorage.removeItem(LOG_KEY); } catch (x) {} renderLog(); break;
+      case 10009: try { tizen.application.getCurrentApplication().exit(); } catch (x) {} break;
+    }
+  });
+
+  render(); renderLog();
+  if (pending === null && log.length === 0) addLog('dim', 'Ready. ' + APPS.filter(function (a) { return a.installed; }).length + '/' + APPS.length + ' apps found.');
+})();
+</script>
+</body>
+</html>

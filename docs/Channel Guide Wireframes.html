@@ -1,0 +1,393 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Channel Guide Wireframes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: four 16:9 TV screens stacked, each with numbered design notes beside it. */
+:root {
+  --bg: #f3f4f6;
+  --fg: #16181d;
+  --muted: #5a6070;
+  --line: #d3d6dd;
+  --card: #ffffff;
+  --accent: #2f6df6;
+  --live: #e5484d;
+  /* TV surface tokens, dark in both page themes */
+  --tv-bg: #0e1015;
+  --tv-panel: #181b23;
+  --tv-block: #232734;
+  --tv-line: #323746;
+  --tv-fg: #e9ebf2;
+  --tv-muted: #8b91a3;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #101216; --fg: #e8eaf0; --muted: #98a0b2; --line: #2a2e38; --card: #181b22; --accent: #6b98ff; --live: #ff6b70; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #101216; --fg: #e8eaf0; --muted: #98a0b2; --line: #2a2e38; --card: #181b22; --accent: #6b98ff; --live: #ff6b70; color-scheme: dark; }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px; }
+.wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 1.25rem; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 65ch; margin-top: 10px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.screen { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.screen-head { display: flex; flex-direction: column; gap: 4px; }
+.scroll { overflow-x: auto; border-radius: 10px; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 24px; list-style: none; margin: 0; padding: 0; }
+.notes li { display: flex; gap: 10px; min-width: 0; color: var(--muted); font-size: 14px; }
+.notes b { color: var(--fg); font-weight: 600; }
+.pin { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+
+/* ---------- TV frame ---------- */
+.tv { container-type: inline-size; min-width: 760px; aspect-ratio: 16/9; background: var(--tv-bg); color: var(--tv-fg); position: relative; overflow: hidden; border: 1px solid var(--tv-line); border-radius: 10px; }
+.ui { font-size: 1cqw; height: 100%; display: flex; flex-direction: column; padding: 2em 2.4em; gap: 1.6em; }
+.ui * { box-sizing: border-box; }
+.top { display: flex; align-items: center; gap: 2em; font-size: 1.5em; }
+.logo { font-family: var(--font-display); font-weight: 700; letter-spacing: .02em; }
+.tabs { display: flex; gap: .4em; flex: 1; }
+.tab { padding: .35em .9em; border-radius: 2em; color: var(--tv-muted); }
+.tab.on { background: var(--tv-fg); color: var(--tv-bg); font-weight: 600; }
+.tab.sport { color: var(--tv-fg); }
+.clock { color: var(--tv-muted); font-variant-numeric: tabular-nums; }
+.art { background: repeating-linear-gradient(135deg, var(--tv-block) 0 1.2em, var(--tv-panel) 1.2em 2.4em); border: 1px dashed var(--tv-line); border-radius: .8em; display: grid; place-items: center; color: var(--tv-muted); font-size: 1.3em; text-align: center; }
+.chip { display: inline-block; font-size: 1.15em; padding: .15em .6em; border: 1px solid var(--tv-line); border-radius: .4em; color: var(--tv-muted); white-space: nowrap; }
+.livebadge { display: inline-flex; align-items: center; gap: .4em; font-size: 1.15em; font-weight: 700; color: var(--live); letter-spacing: .06em; }
+.livebadge::before { content: ""; width: .7em; height: .7em; border-radius: 50%; background: var(--live); }
+.btn { display: inline-block; background: var(--accent); color: #fff; font-weight: 600; padding: .5em 1.2em; border-radius: .5em; font-size: 1.4em; }
+.btn.ghost { background: transparent; border: 1px solid var(--tv-line); color: var(--tv-fg); }
+
+/* Guide screen */
+.preview { display: grid; grid-template-columns: 26em 1fr; gap: 2em; height: 25em; }
+.preview .art { height: 100%; }
+.pinfo { display: flex; flex-direction: column; gap: .8em; justify-content: center; min-width: 0; }
+.ptitle { font-family: var(--font-display); font-size: 3.2em; font-weight: 700; line-height: 1.1; }
+.pmeta { font-size: 1.45em; color: var(--tv-muted); display: flex; gap: 1em; align-items: center; flex-wrap: wrap; }
+.pdesc { font-size: 1.45em; color: var(--tv-muted); max-width: 52em; }
+.pbtns { display: flex; gap: 1em; margin-top: .4em; align-items: center; }
+.guide { display: grid; grid-template-columns: 17em repeat(6, 1fr); gap: .5em; flex: 1; align-content: start; font-size: 1.35em; }
+.guide > * { min-width: 0; }
+.th { color: var(--tv-muted); padding: 0 .6em; font-size: .9em; font-variant-numeric: tabular-nums; }
+.th.now { color: var(--accent); font-weight: 600; }
+.ch { display: flex; gap: .7em; align-items: center; padding: .55em .7em; background: var(--tv-panel); border-radius: .5em; white-space: nowrap; overflow: hidden; }
+.ch .n { color: var(--tv-muted); font-variant-numeric: tabular-nums; width: 2.4em; }
+.ch .nm { overflow: hidden; text-overflow: ellipsis; }
+.p { padding: .55em .8em; background: var(--tv-block); border-radius: .5em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: flex; align-items: center; gap: .7em; }
+.p span.t { overflow: hidden; text-overflow: ellipsis; }
+.p.focus { outline: .2em solid var(--accent); background: #1d2a4a; }
+.p.live .dot { width: .7em; height: .7em; border-radius: 50%; background: var(--live); flex: none; }
+.p.dim { color: var(--tv-muted); }
+.sep { grid-column: 1 / -1; font-size: .85em; text-transform: uppercase; letter-spacing: .1em; color: var(--tv-muted); padding-top: .4em; }
+.nowline { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--accent); }
+.legend { display: flex; gap: 1.8em; color: var(--tv-muted); font-size: 1.15em; }
+.legend b { color: var(--tv-fg); font-weight: 600; }
+
+/* Sports hub */
+.hub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2em; }
+.hub-h { font-size: 1.5em; font-family: var(--font-display); font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
+.hub-h small { font-weight: 400; color: var(--tv-muted); font-size: .7em; font-family: var(--font-body); }
+.game { background: var(--tv-panel); border: 1px solid var(--tv-line); border-radius: .8em; padding: 1.1em 1.3em; display: flex; flex-direction: column; gap: .7em; min-width: 0; }
+.game.focus { outline: .2em solid var(--accent); }
+.g-top { display: flex; justify-content: space-between; align-items: center; color: var(--tv-muted); font-size: 1.2em; }
+.g-row { display: flex; justify-content: space-between; font-size: 1.7em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.g-row.lose { color: var(--tv-muted); font-weight: 400; }
+.g-foot { display: flex; justify-content: space-between; align-items: center; font-size: 1.2em; color: var(--tv-muted); }
+.soon { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2em; }
+.soon .game { padding: .8em 1em; }
+.follow { display: flex; gap: .7em; align-items: center; font-size: 1.3em; color: var(--tv-muted); flex-wrap: wrap; }
+.follow .chip { color: var(--tv-fg); font-size: 1em; padding: .3em .9em; border-radius: 2em; }
+
+/* Handoff */
+.handoff { display: grid; grid-template-columns: 30em 1fr; gap: 3.5em; flex: 1; align-items: center; padding: 1em 2em; }
+.handoff .art { aspect-ratio: 2/3; width: 100%; font-size: 1.4em; }
+.hcol { display: flex; flex-direction: column; gap: 1.2em; min-width: 0; }
+.bar { height: .7em; background: var(--tv-block); border-radius: 1em; overflow: hidden; max-width: 50em; }
+.bar i { display: block; height: 100%; width: 38%; background: var(--accent); }
+.steps { font-size: 1.4em; color: var(--tv-muted); display: flex; flex-direction: column; gap: .5em; }
+.steps .done { color: var(--tv-fg); }
+.steps .done::before { content: "✓  "; color: var(--accent); }
+.steps .now::before { content: "›  "; color: var(--accent); font-weight: 700; }
+.steps .todo::before { content: "·  "; }
+
+/* Zapper overlay */
+.bg-guide { position: absolute; inset: 0; opacity: .35; filter: blur(.15em); }
+.banner { position: absolute; left: 3em; right: 3em; bottom: 3em; background: var(--tv-panel); border: 1px solid var(--tv-line); border-radius: 1em; padding: 1.8em 2.2em; display: grid; grid-template-columns: 9em 1fr auto; gap: 2em; align-items: center; }
+.bnum { font-family: var(--font-display); font-size: 5.5em; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.bmain { display: flex; flex-direction: column; gap: .6em; min-width: 0; }
+.bt { font-size: 2.4em; font-weight: 600; font-family: var(--font-display); }
+.bs { font-size: 1.5em; color: var(--tv-muted); }
+.bprog { height: .5em; background: var(--tv-block); border-radius: 1em; overflow: hidden; }
+.bprog i { display: block; width: 62%; height: 100%; background: var(--live); }
+.entry { position: absolute; top: 3em; right: 3em; background: var(--tv-panel); border: 1px solid var(--tv-line); border-radius: .8em; padding: .8em 1.6em; font-size: 4em; font-family: var(--font-display); font-weight: 700; letter-spacing: .15em; font-variant-numeric: tabular-nums; }
+.entry u { text-decoration: none; color: var(--tv-muted); }
+
+
+/* Profiles */
+.profiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2em; flex: 1; align-content: center; padding: 0 4em; }
+.prof { display: flex; flex-direction: column; align-items: center; gap: 1em; padding: 1.6em 1em; border-radius: 1em; text-align: center; }
+.prof.focus { outline: .2em solid var(--accent); background: var(--tv-panel); }
+.avatar { width: 11em; height: 11em; border-radius: 50%; background: repeating-linear-gradient(135deg, var(--tv-block) 0 1.2em, var(--tv-panel) 1.2em 2.4em); border: 1px dashed var(--tv-line); }
+.prof b { font-size: 2em; font-family: var(--font-display); }
+.prof span { font-size: 1.3em; color: var(--tv-muted); }
+.title-xl { font-family: var(--font-display); font-size: 3.4em; font-weight: 700; text-align: center; padding-top: .6em; }
+/* Mood / discover */
+.chips { display: flex; gap: .8em; flex-wrap: wrap; align-items: center; font-size: 1.4em; }
+.chips .lbl { color: var(--tv-muted); margin-right: .4em; }
+.mc { padding: .4em 1.1em; border: 1px solid var(--tv-line); border-radius: 2em; background: var(--tv-panel); }
+.mc.on { background: var(--tv-fg); color: var(--tv-bg); font-weight: 600; border-color: var(--tv-fg); }
+.shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2em; }
+.card { display: flex; flex-direction: column; gap: .5em; min-width: 0; }
+.card .art { aspect-ratio: 16/9; font-size: 1.1em; }
+.card.focus .art { outline: .2em solid var(--accent); }
+.card .ct { font-size: 1.4em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .cr { font-size: 1.2em; color: var(--tv-muted); }
+.card .cm { display: flex; gap: .6em; align-items: center; font-size: 1.15em; color: var(--tv-muted); }
+.tag { font-size: 1.1em; padding: .1em .6em; border-radius: .4em; background: var(--tv-block); color: var(--tv-fg); }
+
+/* Remote map + questions */
+.remote { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.key { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.key b { font-family: var(--font-display); font-weight: 700; }
+.key span { color: var(--muted); font-size: 14px; }
+.key b em { font-style: normal; color: var(--accent); }
+.q { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+.q ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+.q li + li { margin-top: 4px; }
+@media (max-width: 600px) { h1 { font-size: 1.6rem; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Wireframes · Frame 2022, 16:9</div>
+    <h1>Channel Guide</h1>
+    <p class="lede">Every channel is a show, a live game, or a streamer. Built for the whole household: each person gets their own guide, and sports is one tab that appears for profiles that follow a team. Six screens cover profiles, the default guide, mood and discovery, sports, the app handoff, and channel switching. All names, scores and times are placeholders. Scroll sideways on a phone.</p>
+  </header>
+
+  <!-- 1. PROFILES -->
+  <section class="screen">
+    <div class="screen-head"><div class="eyebrow">Screen 1</div><h2>Who's watching</h2></div>
+    <div class="scroll"><div class="tv"><div class="ui">
+      <div class="title-xl">Who's watching?</div>
+      <div class="profiles">
+        <div class="prof focus"><div class="avatar"></div><b>You</b><span>Opens on: Tonight · Sports tab on</span></div>
+        <div class="prof"><div class="avatar"></div><b>Partner</b><span>Opens on: Tonight · Shows first</span></div>
+        <div class="prof"><div class="avatar"></div><b>Kids</b><span>Kid-safe channels only · time limit</span></div>
+        <div class="prof"><div class="avatar"></div><b>Guest</b><span>No history, no picks</span></div>
+      </div>
+      <div class="legend"><span><b>◀▶</b> choose</span><span><b>OK</b> start</span><span>Auto-selects when confident (see notes), otherwise shows this screen</span></div>
+    </div></div></div>
+    <ol class="notes">
+      <li><span class="pin">1</span><span><b>Each profile has its own history and picks.</b> Your sports habit doesn't shape what the rest of the household sees.</span></li>
+      <li><span class="pin">2</span><span><b>Tabs differ per profile.</b> Sports appears only where someone follows a team or league.</span></li>
+      <li><span class="pin">3</span><span><b>Kids profile is a hard filter,</b> not a suggestion. It also hides channels whose streaming app can't be locked down.</span></li>
+      <li><span class="pin">4</span><span><b>Auto-selected profile.</b> The TV picks the profile without asking: whoever used it in the last 1–2 hours, else a time-of-day default you set (Kids after school, You in the evening). A banner names the active profile on every guide screen.</span></li>
+      <li><span class="pin">5</span><span><b>Switch fast, lock if needed.</b> Holding Back opens this screen. Adults can set a PIN so Kids can't switch into an adult profile.</span></li>
+      <li><span class="pin">6</span><span><b>Optional presence signals.</b> A phone app or SmartThings presence could pick the profile automatically. Whether a Frame 2022 can use that reliably is a Phase 0 question.</span></li>
+    </ol>
+  </section>
+
+  <!-- 2. GUIDE -->
+  <section class="screen">
+    <div class="screen-head"><div class="eyebrow">Screen 2</div><h2>Guide (home, "For You" tab)</h2></div>
+    <div class="scroll"><div class="tv"><div class="ui">
+      <div class="top">
+        <span class="logo">GUIDE</span>
+        <div class="tabs"><span class="tab on">For You</span><span class="tab">Shows</span><span class="tab">Kids</span><span class="tab">YouTube</span><span class="tab">Streamers</span><span class="tab">Sports</span></div>
+        <span class="chip" style="font-size:.85em">● Watching as You · auto · hold Back to switch</span>
+        <span class="clock">Tue 7:42 PM</span>
+      </div>
+      <div class="preview">
+        <div class="art">Trailer preview frame</div>
+        <div class="pinfo">
+          <span class="chip" style="align-self:flex-start">Tonight's pick</span>
+          <div class="ptitle">Thriller Series · S2 E4</div>
+          <div class="pmeta"><span>48 min</span><span>Fits a weeknight</span><span class="chip">Service A</span><span>Ch 101</span></div>
+          <div class="pdesc">Because you finished S2 E3 last night and liked slow-burn mysteries. Resumes at 23:10.</div>
+          <div class="pbtns"><span class="btn">OK  Resume</span><span class="btn ghost">Not tonight</span><span class="btn ghost">Mood…</span></div>
+        </div>
+      </div>
+      <div class="guide">
+        <span></span><span class="th now">Now 7:30</span><span class="th">8:00</span><span class="th">8:30</span><span class="th">9:00</span><span class="th">9:30</span><span class="th">10:00</span>
+        <div class="sep">Continue watching</div>
+        <div class="ch"><span class="n">101</span><span class="nm">Thriller Series</span></div>
+        <div class="p focus" style="grid-column: span 2"><span class="t">S2·E4 · resume 23:10</span><span class="chip">A</span></div>
+        <div class="p dim" style="grid-column: span 2"><span class="t">S2·E5</span></div>
+        <div class="p dim" style="grid-column: span 2"><span class="t">S2·E6</span></div>
+        <div class="ch"><span class="n">103</span><span class="nm">Comedy Sitcom</span></div>
+        <div class="p" style="grid-column: span 1"><span class="t">S5·E9</span><span class="chip">C</span></div>
+        <div class="p dim" style="grid-column: span 1"><span class="t">S5·E10</span></div>
+        <div class="p dim" style="grid-column: span 1"><span class="t">S5·E11</span></div>
+        <div class="p dim" style="grid-column: span 1"><span class="t">S5·E12</span></div>
+        <div class="p dim" style="grid-column: span 2"><span class="t">S5·E13 · E14</span></div>
+        <div class="ch"><span class="n">104</span><span class="nm">Cooking channel</span></div>
+        <div class="p" style="grid-column: span 6"><span class="t">Latest upload · 18 min · then autoplay related</span><span class="chip">YouTube</span></div>
+        <div class="sep">Discover tonight · live you follow</div>
+        <div class="ch"><span class="n">105</span><span class="nm">New: Documentary</span></div>
+        <div class="p" style="grid-column: span 4"><span class="t">Mini-series E1 · 52 min · "Because you liked nature docs"</span><span class="chip">B</span></div>
+        <div class="p dim" style="grid-column: span 2"><span class="t">E2</span></div>
+        <div class="ch"><span class="n">120</span><span class="nm">Streamer name</span></div>
+        <div class="p live" style="grid-column: span 6"><i class="dot"></i><span class="t">Live now · 12.4k watching · you follow</span><span class="chip">Twitch</span></div>
+      </div>
+      <div class="legend"><span><b>▲▼</b> channel</span><span><b>◀▶</b> time</span><span><b>OK</b> watch</span><span><b>Back</b> last channel</span><span><b>1–9</b> jump</span></div>
+    </div></div></div>
+    <ol class="notes">
+      <li><span class="pin">1</span><span><b>Opens on For You,</b> not on sports. Continue-watching and one clear pick come first.</span></li>
+      <li><span class="pin">2</span><span><b>Each pick has a reason and a runtime.</b> "48 min, fits a weeknight" tells you whether it fits tonight.</span></li>
+      <li><span class="pin">3</span><span><b>Live things you follow</b> (a streamer, a match) show up here only when live. Sports has its own tab for the rest.</span></li>
+      <li><span class="pin">4</span><span><b>YouTube channels work like shows.</b> A creator is a channel whose next block is the latest upload.</span></li>
+    </ol>
+  </section>
+
+  <!-- 3. MOOD + DISCOVER -->
+  <section class="screen">
+    <div class="screen-head"><div class="eyebrow">Screen 3</div><h2>Mood and discover</h2></div>
+    <div class="scroll"><div class="tv"><div class="ui">
+      <div class="top">
+        <span class="logo">TONIGHT</span>
+        <div class="tabs"></div>
+        <span class="clock">Tue 7:42 PM</span>
+      </div>
+      <div class="chips"><span class="lbl">Mood</span><span class="mc">Cozy</span><span class="mc on">Laugh</span><span class="mc">Focus</span><span class="mc">Wind down</span><span class="mc">Thrilled</span><span class="mc">Surprise me</span></div>
+      <div class="chips"><span class="lbl">Time</span><span class="mc">20 min</span><span class="mc on">45 min</span><span class="mc">90 min</span><span class="mc">Movie night</span><span class="lbl" style="margin-left:2em">Who</span><span class="mc on">Just me</span><span class="mc">Us</span><span class="mc">Family</span></div>
+      <div class="hub-h"><span>Light and funny, about 45 minutes</span><small>Based on your history and what's on your services</small></div>
+      <div class="shelf">
+        <div class="card focus"><div class="art">Art</div><div class="ct">Comedy Sitcom S5·E9</div><div class="cm"><span>22 min</span><span class="chip">C</span></div><div class="cr">Next in a show you're watching</div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Stand-up Special</div><div class="cm"><span>58 min</span><span class="chip">A</span></div><div class="cr">Because you watched X</div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Sketch Show</div><div class="cm"><span>25 min</span><span class="chip">YouTube</span></div><div class="cr">Creators you've watched</div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">New: Workplace Comedy</div><div class="cm"><span>30 min</span><span class="chip">B</span><span class="tag">New to you</span></div><div class="cr">Similar tone to Y</div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Panel Game Show</div><div class="cm"><span>45 min</span><span class="chip">D</span><span class="tag">New to you</span></div><div class="cr">Popular with Us profile</div></div>
+      </div>
+      <div class="hub-h"><span>Try something different</span><small>Roughly 1 in 5 picks sits outside your usual taste</small></div>
+      <div class="shelf">
+        <div class="card"><div class="art">Art</div><div class="ct">Foreign Drama</div><div class="cm"><span>50 min</span><span class="chip">B</span><span class="tag">Stretch</span></div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Craft Documentary</div><div class="cm"><span>40 min</span><span class="chip">YouTube</span><span class="tag">Stretch</span></div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Classic Film</div><div class="cm"><span>1h 35m</span><span class="chip">A</span><span class="tag">Stretch</span></div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Live Concert</div><div class="cm"><span>55 min</span><span class="chip">Twitch</span><span class="tag">Live</span></div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Roll the dice</div><div class="cm"><span>?</span></div></div>
+      </div>
+    </div></div></div>
+    <ol class="notes">
+      <li><span class="pin">1</span><span><b>Three taps or fewer.</b> Mood, time and who's watching. The defaults come from time of day and the profile, so most nights you skip this.</span></li>
+      <li><span class="pin">2</span><span><b>Every card says why.</b> The reason line builds trust and lets you correct the model.</span></li>
+      <li><span class="pin">3</span><span><b>Stretch picks are labeled.</b> Discovery is visible so a miss doesn't feel like a bad recommendation.</span></li>
+      <li><span class="pin">4</span><span><b>Mixes services in one list.</b> It ranks by fit, not by which app owns the title.</span></li>
+    </ol>
+  </section>
+
+  <!-- 2. SPORTS HUB -->
+  <section class="screen">
+    <div class="screen-head"><div class="eyebrow">Screen 4</div><h2>Sports tab (shown only to profiles that follow sports)</h2></div>
+    <div class="scroll"><div class="tv"><div class="ui">
+      <div class="top">
+        <span class="logo">GUIDE</span>
+        <div class="tabs"><span class="tab">For You</span><span class="tab">Shows</span><span class="tab">Kids</span><span class="tab">YouTube</span><span class="tab">Streamers</span><span class="tab on">Sports</span></div>
+        <span class="clock">Tue 7:42 PM</span>
+      </div>
+      <div class="hub-h"><span>Live now</span><small>Sorted by your followed teams, then closeness of score</small></div>
+      <div class="hub">
+        <div class="game focus"><div class="g-top"><span class="livebadge">LIVE 63'</span><span>Football · League</span></div><div class="g-row"><span>Home</span><span>2</span></div><div class="g-row lose"><span>Away</span><span>1</span></div><div class="g-foot"><span>Ch 110</span><span class="chip">Service D</span></div></div>
+        <div class="game"><div class="g-top"><span class="livebadge">LIVE Q2 4:12</span><span>Basketball · Playoffs</span></div><div class="g-row"><span>Team A</span><span>41</span></div><div class="g-row lose"><span>Team B</span><span>38</span></div><div class="g-foot"><span>Ch 111</span><span class="chip">Service E</span></div></div>
+        <div class="game"><div class="g-top"><span class="livebadge">LIVE Lap 14/57</span><span>Motorsport · Qualifying</span></div><div class="g-row"><span>P1 Driver</span><span>1:18.4</span></div><div class="g-row lose"><span>P2 Driver</span><span>+0.21</span></div><div class="g-foot"><span>Ch 112</span><span class="chip">Service F</span></div></div>
+      </div>
+      <div class="hub-h"><span>Starting soon</span><small>Tap Remind to get a banner on any screen</small></div>
+      <div class="soon">
+        <div class="game"><div class="g-top"><span>9:00 PM</span><span>Racing</span></div><div class="g-row" style="font-size:1.5em"><span>Race</span></div><div class="g-foot"><span>Ch 112</span><span class="chip">F</span></div></div>
+        <div class="game"><div class="g-top"><span>9:30 PM</span><span>Basketball</span></div><div class="g-row" style="font-size:1.5em"><span>Team v Team</span></div><div class="g-foot"><span>Ch 111</span><span class="chip">E</span></div></div>
+        <div class="game"><div class="g-top"><span>Tomorrow 1:00</span><span>Tennis</span></div><div class="g-row" style="font-size:1.5em"><span>Final</span></div><div class="g-foot"><span>Ch 113</span><span class="chip">G</span></div></div>
+        <div class="game"><div class="g-top"><span>Wed 8:00</span><span>Cricket</span></div><div class="g-row" style="font-size:1.5em"><span>Test day 1</span></div><div class="g-foot"><span>Ch 114</span><span class="chip">H</span></div></div>
+      </div>
+      <div class="follow"><span>Following:</span><span class="chip">Team A</span><span class="chip">Home FC</span><span class="chip">Motorsport</span><span class="chip">+ Add</span></div>
+    </div></div></div>
+    <ol class="notes">
+      <li><span class="pin">1</span><span><b>Score at a glance.</b> Clock, score and service on one card, so you decide before opening anything.</span></li>
+      <li><span class="pin">2</span><span><b>Followed teams first.</b> Following a team or sport pins its games to the top of the guide and this hub.</span></li>
+      <li><span class="pin">3</span><span><b>Streaming rights decide the chip.</b> The same match can sit on a different service by region or week. The data source needs to resolve this.</span></li>
+      <li><span class="pin">4</span><span><b>Spoiler-safe mode.</b> An optional toggle hides scores for replays and delayed games.</span></li>
+    </ol>
+  </section>
+
+  <!-- 3. HANDOFF -->
+  <section class="screen">
+    <div class="screen-head"><div class="eyebrow">Screen 5</div><h2>Handoff to the streaming app</h2></div>
+    <div class="scroll"><div class="tv"><div class="ui">
+      <div class="handoff">
+        <div class="art">Poster</div>
+        <div class="hcol">
+          <span class="livebadge">LIVE · 2ND HALF 63'</span>
+          <div class="ptitle" style="font-size:4.4em">Home v Away</div>
+          <div class="pmeta"><span>Ch 110</span><span class="chip">Service D</span></div>
+          <div class="bar"><i></i></div>
+          <div class="steps">
+            <div class="done">Channel selected</div>
+            <div class="now">Opening Service D…</div>
+            <div class="todo">Jumping to live game</div>
+          </div>
+          <div class="pbtns"><span class="btn ghost">Back  Cancel</span><span class="btn ghost">▲▼  Change channel while loading</span></div>
+        </div>
+      </div>
+    </div></div></div>
+    <ol class="notes">
+      <li><span class="pin">1</span><span><b>This is where the latency lives.</b> The streaming app has to cold-start. The guide stays responsive while it loads.</span></li>
+      <li><span class="pin">2</span><span><b>Visible steps, cancel any time.</b> Back returns to the guide instantly. Channel keys cancel the current launch and start the next.</span></li>
+      <li><span class="pin">3</span><span><b>Fallback if the deep link fails.</b> Open the app's home with a "Search for: Home v Away" prompt instead of a dead end.</span></li>
+    </ol>
+  </section>
+
+  <!-- 4. ZAPPER -->
+  <section class="screen">
+    <div class="screen-head"><div class="eyebrow">Screen 6</div><h2>Channel banner and number entry</h2></div>
+    <div class="scroll"><div class="tv">
+      <div class="bg-guide"><div class="ui">
+        <div class="top"><span class="logo">GUIDE</span></div>
+        <div class="preview"><div class="art">Last channel preview</div><div class="pinfo"><div class="ptitle">Home v Away</div></div></div>
+      </div></div>
+      <div class="entry">1 1 <u>_</u></div>
+      <div class="ui" style="position:absolute; inset:0; pointer-events:none">
+        <div class="banner" style="font-size:1cqw">
+          <div class="bnum">110</div>
+          <div class="bmain">
+            <div class="bt">Football · Home v Away</div>
+            <div class="bs">Now: 2nd half 63' · Next: Post-match 9:00</div>
+            <div class="bprog"><i></i></div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:.6em; align-items:flex-end"><span class="livebadge">LIVE</span><span class="chip">Service D</span></div>
+        </div>
+      </div>
+    </div></div>
+    <ol class="notes">
+      <li><span class="pin">1</span><span><b>Old-TV muscle memory.</b> Up/Down changes channel, number keys jump, and the banner appears for about 3 seconds.</span></li>
+      <li><span class="pin">2</span><span><b>Now and next on one line.</b> It shows what's on and when the next block starts. Live items get a progress bar.</span></li>
+      <li><span class="pin">3</span><span><b>Number entry waits.</b> "11_" waits briefly for a third digit, then tunes.</span></li>
+    </ol>
+  </section>
+
+  <!-- REMOTE + QUESTIONS -->
+  <section class="screen">
+    <div class="screen-head"><div class="eyebrow">Controls</div><h2>Solar remote mapping</h2></div>
+    <div class="remote">
+      <div class="key"><b>▲ ▼</b><span>Change channel (guide row up/down)</span></div>
+      <div class="key"><b>◀ ▶</b><span>Move through time (guide), switch tab (hub)</span></div>
+      <div class="key"><b>OK</b><span>Watch / open the focused item</span></div>
+      <div class="key"><b>Back</b><span>Cancel a launch, then back to the previous channel</span></div>
+      <div class="key"><b>Number overlay</b><span>Jump to a channel number</span></div>
+      <div class="key"><b>Play/Pause <em>(hold OK)</em></b><span>Follow or favorite the focused item</span></div>
+    </div>
+  </section>
+
+  <section class="q">
+    <h2>Open questions</h2>
+    <ul>
+      <li>Who is in the household, and do you want a kids profile?</li>
+      <li>Which services does the household actually use, and which does each person watch most?</li>
+      <li>Should shared "Us" or "Family" picks blend profiles, or just use whoever started the session?</li>
+      <li>Sports: which leagues and services, and is a reliable live schedule available for them?</li>
+    </ul>
+  </section>
+</div>
+
+</body></html>

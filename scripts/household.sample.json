@@ -1,0 +1,12 @@
+{
+  "_comment": "Copy to household.json (gitignored) and fill in your own. people: each person's profile name in each app and their Firefox profile folder suffix (for YouTube). tmdb_fix: titles TMDB search gets wrong -> [type, tmdb id].",
+  "tv": "192.168.1.50",
+  "pc": "192.168.1.20",
+  "people": {
+    "Asha": {"firefox": "default-release",
+             "sites": {"Netflix": "Asha", "Prime Video": "Asha", "JioHotstar": "Asha"}},
+    "Ravi": {"firefox": "ravi",
+             "sites": {"Netflix": "Ravi", "Prime Video": "Ravi", "JioHotstar": "Ravi"}}
+  },
+  "tmdb_fix": {}
+}

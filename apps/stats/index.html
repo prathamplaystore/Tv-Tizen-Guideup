@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TV Stats</title>
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; background: #0d1117; color: #e6edf3; font-family: sans-serif; overflow: hidden; }
+  #wrap { padding: 50px 80px; }
+  h1 { margin: 0 0 24px; font-size: 44px; font-weight: 600; }
+  .meters { display: flex; margin-bottom: 26px; }
+  .meter { flex: 1; margin-right: 40px; background: #161b22; border-radius: 14px; padding: 20px 26px; }
+  .meter:last-child { margin-right: 0; }
+  .label { font-size: 24px; color: #8b949e; }
+  .value { font-size: 46px; font-weight: 600; margin: 6px 0 12px; }
+  .bar { height: 14px; background: #30363d; border-radius: 7px; overflow: hidden; }
+  .fill { height: 100%; background: #2f81f7; width: 0; transition: width .4s; }
+  .fill.hot { background: #f85149; }
+  #list { background: #161b22; border-radius: 14px; height: 650px; overflow: hidden; position: relative; }
+  #rows { position: absolute; left: 0; right: 0; top: 0; transition: top .15s; }
+  .row { display: flex; align-items: center; height: 54px; padding: 0 26px; font-size: 26px; border-bottom: 1px solid #21262d; }
+  .row .name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .id { width: 720px; color: #8b949e; font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .tag { width: 170px; text-align: right; font-size: 20px; }
+  .tag.sys { color: #8b949e; }
+  .tag.ok { color: #3fb950; }
+  .row.action { font-weight: 600; color: #58a6ff; }
+  .row.sel { background: #2f81f7; color: #fff; }
+  .row.sel .id, .row.sel .tag { color: #dbe9ff; }
+  .row.confirm { background: #da3633; color: #fff; }
+  #foot { margin-top: 18px; font-size: 22px; color: #8b949e; display: flex; }
+  #msg { flex: 1; color: #e3b341; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>TV Stats</h1>
+  <div class="meters">
+    <div class="meter"><div class="label">CPU load</div><div class="value" id="cpu">…</div><div class="bar"><div class="fill" id="cpuBar"></div></div></div>
+    <div class="meter"><div class="label">Memory used</div><div class="value" id="mem">…</div><div class="bar"><div class="fill" id="memBar"></div></div></div>
+    <div class="meter"><div class="label">Running apps and services</div><div class="value" id="count">…</div><div class="label" id="countSub"></div></div>
+  </div>
+  <div id="list"><div id="rows"></div></div>
+  <div id="foot"><div id="msg"></div><div>Up/Down scroll · Back exit</div></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var SELF_PKG = 'TvRvmpStat';
+  // Store-format apps we never close (see docs/DEBLOAT.md "Keep" and "Never touch").
+  var PROTECT_PREFIX = ['tv6pbVMQFF', 'ZODRT12q2l', 'WykOS4t4F0', '2022ePop01', 'J9fZJDMi1v', SELF_PKG];
+  var STORE_RE = /^[A-Za-z0-9]{10}\./;
+
+  var apps = [];        // {ctxId, appId, name, closable}
+  var sel = 0;
+  var confirmIdx = -1;
+  // appmanager.kill needs a Samsung partner certificate; our public cert is refused at install.
+  var canKill = false;
+  var ROW_H = 55, VISIBLE = 11;
+
+  function $(id) { return document.getElementById(id); }
+  function msg(t) { $('msg').textContent = t || ''; }
+  function mb(b) { return Math.round(b / 1048576); }
+
+  function isClosable(appId) {
+    if (!STORE_RE.test(appId)) return false;
+    var pkg = appId.split('.')[0];
+    return PROTECT_PREFIX.indexOf(pkg) === -1;
+  }
+
+  function nameOf(appId) {
+    try { var i = tizen.application.getAppInfo(appId); return i && i.name ? i.name : appId; }
+    catch (e) { return appId; }
+  }
+
+  function readMeters() {
+    try {
+      var total = tizen.systeminfo.getTotalMemory();
+      var avail = tizen.systeminfo.getAvailableMemory();
+      var used = total - avail;
+      var pct = Math.round(used / total * 100);
+      $('mem').textContent = mb(used) + ' / ' + mb(total) + ' MB (' + pct + '%)';
+      $('memBar').style.width = pct + '%';
+      $('memBar').className = 'fill' + (pct > 85 ? ' hot' : '');
+    } catch (e) { $('mem').textContent = 'n/a'; }
+    try {
+      tizen.systeminfo.getPropertyValue('CPU', function (c) {
+        var pct = Math.round(c.load * 100);
+        $('cpu').textContent = pct + '%';
+        $('cpuBar').style.width = pct + '%';
+        $('cpuBar').className = 'fill' + (pct > 85 ? ' hot' : '');
+      }, function () { $('cpu').textContent = 'n/a'; });
+    } catch (e) { $('cpu').textContent = 'n/a'; }
+  }
+
+  function readApps() {
+    if (confirmIdx !== -1) return; // don't reshuffle while confirming
+    try {
+      tizen.application.getAppsContext(function (ctxs) {
+        var list = ctxs.map(function (c) {
+          return { ctxId: c.id, appId: c.appId, name: nameOf(c.appId), closable: isClosable(c.appId) };
+        });
+        list.sort(function (a, b) {
+          if (a.closable !== b.closable) return a.closable ? -1 : 1;
+          return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
+        });
+        var prevId = rowsAll()[sel] ? rowsAll()[sel].appId : null;
+        apps = list;
+        var closable = apps.filter(function (a) { return a.closable; }).length;
+        $('count').textContent = apps.length;
+        $('countSub').textContent = closable + ' store apps · ' + (apps.length - closable) + ' system';
+        var all = rowsAll();
+        sel = Math.max(0, Math.min(sel, all.length - 1));
+        if (prevId) { for (var i = 0; i < all.length; i++) if (all[i].appId === prevId) { sel = i; break; } }
+        render();
+      }, function (e) { msg('Cannot list apps: ' + e.message); });
+    } catch (e) { msg('Cannot list apps: ' + e.message); }
+  }
+
+  // Row 0 is the "close all" action.
+  function rowsAll() {
+    if (!canKill) return apps.slice();
+    var n = apps.filter(function (a) { return a.closable; }).length;
+    return [{ action: true, appId: '__all__', name: 'Close all closable store apps (' + n + ')' }].concat(apps);
+  }
+
+  function render() {
+    var all = rowsAll();
+    var html = '';
+    for (var i = 0; i < all.length; i++) {
+      var a = all[i];
+      var cls = 'row' + (a.action ? ' action' : '') + (i === sel ? (i === confirmIdx ? ' confirm' : ' sel') : '');
+      var tag = a.action ? '' : (a.closable ? '<span class="tag ok">store app</span>' : '<span class="tag sys">system</span>');
+      var label = (i === confirmIdx) ? 'Press OK again to close · Back to cancel' : esc(a.name);
+      html += '<div class="' + cls + '"><div class="name">' + label + '</div>' +
+        (a.action ? '' : '<div class="id">' + esc(a.appId) + '</div><div class="tag">' + tag + '</div>') + '</div>';
+    }
+    $('rows').innerHTML = html;
+    var top = Math.max(0, sel - VISIBLE + 2);
+    $('rows').style.top = (-top * ROW_H) + 'px';
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function killOne(a, done) {
+    try {
+      tizen.application.kill(a.ctxId, function () { done(true); }, function (e) { done(false, e.message); });
+    } catch (e) { done(false, e.message); }
+  }
+
+  function doClose(row) {
+    if (!canKill) { msg('Closing apps is not available on this TV.'); return; }
+    var before = tizen.systeminfo.getAvailableMemory();
+    var targets = row.action ? apps.filter(function (a) { return a.closable; }) : [row];
+    if (!targets.length) { msg('Nothing closable is running.'); return; }
+    var left = targets.length, ok = 0, fails = [];
+    msg('Closing ' + left + '…');
+    targets.forEach(function (a) {
+      killOne(a, function (good, err) {
+        if (good) ok++; else fails.push(a.name + (err ? ' (' + err + ')' : ''));
+        if (--left === 0) {
+          setTimeout(function () {
+            var freed = mb(tizen.systeminfo.getAvailableMemory() - before);
+            msg('Closed ' + ok + '/' + targets.length + '. Memory change: ' + (freed >= 0 ? '+' : '') + freed + ' MB free.' +
+              (fails.length ? ' Failed: ' + fails.join(', ') : ''));
+            readApps(); readMeters();
+          }, 1500);
+        }
+      });
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var all = rowsAll();
+    switch (e.keyCode) {
+      case 38: confirmIdx = -1; sel = Math.max(0, sel - 1); render(); break;
+      case 40: confirmIdx = -1; sel = Math.min(all.length - 1, sel + 1); render(); break;
+      case 13:
+        var row = all[sel];
+        if (!row.action && !row.closable) { msg('System app: not closable from here.'); break; }
+        if (confirmIdx === sel) { confirmIdx = -1; render(); doClose(row); }
+        else { confirmIdx = sel; render(); }
+        break;
+      case 10009:
+        if (confirmIdx !== -1) { confirmIdx = -1; render(); msg(''); }
+        else { try { tizen.application.getCurrentApplication().exit(); } catch (x) {} }
+        break;
+    }
+  });
+
+  if (!window.tizen) { msg('Not running on a Tizen TV.'); return; }
+  if (!canKill) msg('Closing other apps needs a Samsung partner certificate, so it is off.');
+  readMeters(); readApps();
+  setInterval(readMeters, 2000);
+  setInterval(readApps, 4000);
+})();
+</script>
+</body>
+</html>

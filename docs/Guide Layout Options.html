@@ -1,0 +1,389 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Guide Layout Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: four 16:9 TV screens stacked, each with numbered design notes beside it. */
+:root {
+  --bg: #f3f4f6;
+  --fg: #16181d;
+  --muted: #5a6070;
+  --line: #d3d6dd;
+  --card: #ffffff;
+  --accent: #2f6df6;
+  --live: #e5484d;
+  /* TV surface tokens, dark in both page themes */
+  --tv-bg: #0e1015;
+  --tv-panel: #181b23;
+  --tv-block: #232734;
+  --tv-line: #323746;
+  --tv-fg: #e9ebf2;
+  --tv-muted: #8b91a3;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #101216; --fg: #e8eaf0; --muted: #98a0b2; --line: #2a2e38; --card: #181b22; --accent: #6b98ff; --live: #ff6b70; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #101216; --fg: #e8eaf0; --muted: #98a0b2; --line: #2a2e38; --card: #181b22; --accent: #6b98ff; --live: #ff6b70; color-scheme: dark; }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px; }
+.wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 1.25rem; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 65ch; margin-top: 10px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.screen { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.screen-head { display: flex; flex-direction: column; gap: 4px; }
+.scroll { overflow-x: auto; border-radius: 10px; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 24px; list-style: none; margin: 0; padding: 0; }
+.notes li { display: flex; gap: 10px; min-width: 0; color: var(--muted); font-size: 14px; }
+.notes b { color: var(--fg); font-weight: 600; }
+.pin { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+
+/* ---------- TV frame ---------- */
+.tv { container-type: inline-size; min-width: 760px; aspect-ratio: 16/9; background: var(--tv-bg); color: var(--tv-fg); position: relative; overflow: hidden; border: 1px solid var(--tv-line); border-radius: 10px; }
+.ui { font-size: 1cqw; height: 100%; display: flex; flex-direction: column; padding: 2em 2.4em; gap: 1.6em; }
+.ui * { box-sizing: border-box; }
+.top { display: flex; align-items: center; gap: 2em; font-size: 1.5em; }
+.logo { font-family: var(--font-display); font-weight: 700; letter-spacing: .02em; }
+.tabs { display: flex; gap: .4em; flex: 1; }
+.tab { padding: .35em .9em; border-radius: 2em; color: var(--tv-muted); }
+.tab.on { background: var(--tv-fg); color: var(--tv-bg); font-weight: 600; }
+.tab.sport { color: var(--tv-fg); }
+.clock { color: var(--tv-muted); font-variant-numeric: tabular-nums; }
+.art { background: repeating-linear-gradient(135deg, var(--tv-block) 0 1.2em, var(--tv-panel) 1.2em 2.4em); border: 1px dashed var(--tv-line); border-radius: .8em; display: grid; place-items: center; color: var(--tv-muted); font-size: 1.3em; text-align: center; }
+.chip { display: inline-block; font-size: 1.15em; padding: .15em .6em; border: 1px solid var(--tv-line); border-radius: .4em; color: var(--tv-muted); white-space: nowrap; }
+.livebadge { display: inline-flex; align-items: center; gap: .4em; font-size: 1.15em; font-weight: 700; color: var(--live); letter-spacing: .06em; }
+.livebadge::before { content: ""; width: .7em; height: .7em; border-radius: 50%; background: var(--live); }
+.btn { display: inline-block; background: var(--accent); color: #fff; font-weight: 600; padding: .5em 1.2em; border-radius: .5em; font-size: 1.4em; }
+.btn.ghost { background: transparent; border: 1px solid var(--tv-line); color: var(--tv-fg); }
+
+/* Guide screen */
+.preview { display: grid; grid-template-columns: 26em 1fr; gap: 2em; height: 25em; }
+.preview .art { height: 100%; }
+.pinfo { display: flex; flex-direction: column; gap: .8em; justify-content: center; min-width: 0; }
+.ptitle { font-family: var(--font-display); font-size: 3.2em; font-weight: 700; line-height: 1.1; }
+.pmeta { font-size: 1.45em; color: var(--tv-muted); display: flex; gap: 1em; align-items: center; flex-wrap: wrap; }
+.pdesc { font-size: 1.45em; color: var(--tv-muted); max-width: 52em; }
+.pbtns { display: flex; gap: 1em; margin-top: .4em; align-items: center; }
+.guide { display: grid; grid-template-columns: 17em repeat(6, 1fr); gap: .5em; flex: 1; align-content: start; font-size: 1.35em; }
+.guide > * { min-width: 0; }
+.th { color: var(--tv-muted); padding: 0 .6em; font-size: .9em; font-variant-numeric: tabular-nums; }
+.th.now { color: var(--accent); font-weight: 600; }
+.ch { display: flex; gap: .7em; align-items: center; padding: .55em .7em; background: var(--tv-panel); border-radius: .5em; white-space: nowrap; overflow: hidden; }
+.ch .n { color: var(--tv-muted); font-variant-numeric: tabular-nums; width: 2.4em; }
+.ch .nm { overflow: hidden; text-overflow: ellipsis; }
+.p { padding: .55em .8em; background: var(--tv-block); border-radius: .5em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: flex; align-items: center; gap: .7em; }
+.p span.t { overflow: hidden; text-overflow: ellipsis; }
+.p.focus { outline: .2em solid var(--accent); background: #1d2a4a; }
+.p.live .dot { width: .7em; height: .7em; border-radius: 50%; background: var(--live); flex: none; }
+.p.dim { color: var(--tv-muted); }
+.sep { grid-column: 1 / -1; font-size: .85em; text-transform: uppercase; letter-spacing: .1em; color: var(--tv-muted); padding-top: .4em; }
+.nowline { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--accent); }
+.legend { display: flex; gap: 1.8em; color: var(--tv-muted); font-size: 1.15em; }
+.legend b { color: var(--tv-fg); font-weight: 600; }
+
+/* Sports hub */
+.hub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2em; }
+.hub-h { font-size: 1.5em; font-family: var(--font-display); font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
+.hub-h small { font-weight: 400; color: var(--tv-muted); font-size: .7em; font-family: var(--font-body); }
+.game { background: var(--tv-panel); border: 1px solid var(--tv-line); border-radius: .8em; padding: 1.1em 1.3em; display: flex; flex-direction: column; gap: .7em; min-width: 0; }
+.game.focus { outline: .2em solid var(--accent); }
+.g-top { display: flex; justify-content: space-between; align-items: center; color: var(--tv-muted); font-size: 1.2em; }
+.g-row { display: flex; justify-content: space-between; font-size: 1.7em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.g-row.lose { color: var(--tv-muted); font-weight: 400; }
+.g-foot { display: flex; justify-content: space-between; align-items: center; font-size: 1.2em; color: var(--tv-muted); }
+.soon { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2em; }
+.soon .game { padding: .8em 1em; }
+.follow { display: flex; gap: .7em; align-items: center; font-size: 1.3em; color: var(--tv-muted); flex-wrap: wrap; }
+.follow .chip { color: var(--tv-fg); font-size: 1em; padding: .3em .9em; border-radius: 2em; }
+
+/* Handoff */
+.handoff { display: grid; grid-template-columns: 30em 1fr; gap: 3.5em; flex: 1; align-items: center; padding: 1em 2em; }
+.handoff .art { aspect-ratio: 2/3; width: 100%; font-size: 1.4em; }
+.hcol { display: flex; flex-direction: column; gap: 1.2em; min-width: 0; }
+.bar { height: .7em; background: var(--tv-block); border-radius: 1em; overflow: hidden; max-width: 50em; }
+.bar i { display: block; height: 100%; width: 38%; background: var(--accent); }
+.steps { font-size: 1.4em; color: var(--tv-muted); display: flex; flex-direction: column; gap: .5em; }
+.steps .done { color: var(--tv-fg); }
+.steps .done::before { content: "✓  "; color: var(--accent); }
+.steps .now::before { content: "›  "; color: var(--accent); font-weight: 700; }
+.steps .todo::before { content: "·  "; }
+
+/* Zapper overlay */
+.bg-guide { position: absolute; inset: 0; opacity: .35; filter: blur(.15em); }
+.banner { position: absolute; left: 3em; right: 3em; bottom: 3em; background: var(--tv-panel); border: 1px solid var(--tv-line); border-radius: 1em; padding: 1.8em 2.2em; display: grid; grid-template-columns: 9em 1fr auto; gap: 2em; align-items: center; }
+.bnum { font-family: var(--font-display); font-size: 5.5em; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.bmain { display: flex; flex-direction: column; gap: .6em; min-width: 0; }
+.bt { font-size: 2.4em; font-weight: 600; font-family: var(--font-display); }
+.bs { font-size: 1.5em; color: var(--tv-muted); }
+.bprog { height: .5em; background: var(--tv-block); border-radius: 1em; overflow: hidden; }
+.bprog i { display: block; width: 62%; height: 100%; background: var(--live); }
+.entry { position: absolute; top: 3em; right: 3em; background: var(--tv-panel); border: 1px solid var(--tv-line); border-radius: .8em; padding: .8em 1.6em; font-size: 4em; font-family: var(--font-display); font-weight: 700; letter-spacing: .15em; font-variant-numeric: tabular-nums; }
+.entry u { text-decoration: none; color: var(--tv-muted); }
+
+
+/* Profiles */
+.profiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2em; flex: 1; align-content: center; padding: 0 4em; }
+.prof { display: flex; flex-direction: column; align-items: center; gap: 1em; padding: 1.6em 1em; border-radius: 1em; text-align: center; }
+.prof.focus { outline: .2em solid var(--accent); background: var(--tv-panel); }
+.avatar { width: 11em; height: 11em; border-radius: 50%; background: repeating-linear-gradient(135deg, var(--tv-block) 0 1.2em, var(--tv-panel) 1.2em 2.4em); border: 1px dashed var(--tv-line); }
+.prof b { font-size: 2em; font-family: var(--font-display); }
+.prof span { font-size: 1.3em; color: var(--tv-muted); }
+.title-xl { font-family: var(--font-display); font-size: 3.4em; font-weight: 700; text-align: center; padding-top: .6em; }
+/* Mood / discover */
+.chips { display: flex; gap: .8em; flex-wrap: wrap; align-items: center; font-size: 1.4em; }
+.chips .lbl { color: var(--tv-muted); margin-right: .4em; }
+.mc { padding: .4em 1.1em; border: 1px solid var(--tv-line); border-radius: 2em; background: var(--tv-panel); }
+.mc.on { background: var(--tv-fg); color: var(--tv-bg); font-weight: 600; border-color: var(--tv-fg); }
+.shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2em; }
+.card { display: flex; flex-direction: column; gap: .5em; min-width: 0; }
+.card .art { aspect-ratio: 16/9; font-size: 1.1em; }
+.card.focus .art { outline: .2em solid var(--accent); }
+.card .ct { font-size: 1.4em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .cr { font-size: 1.2em; color: var(--tv-muted); }
+.card .cm { display: flex; gap: .6em; align-items: center; font-size: 1.15em; color: var(--tv-muted); }
+.tag { font-size: 1.1em; padding: .1em .6em; border-radius: .4em; background: var(--tv-block); color: var(--tv-fg); }
+
+
+/* Layout options */
+.opt-top { display: flex; align-items: center; gap: 2em; font-size: 1.4em; }
+.stage { position: relative; flex: 1; min-height: 0; }
+.stage .art { position: absolute; inset: 0; font-size: 1.4em; }
+.overlay { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4em 2.6em; display: flex; flex-direction: column; gap: .8em; background: linear-gradient(to top, rgba(14,16,21,.92), rgba(14,16,21,0)); border-radius: 0 0 .8em .8em; }
+.strip { display: flex; gap: 1em; }
+.tile { flex: 1; min-width: 0; background: var(--tv-panel); border: 1px solid var(--tv-line); border-radius: .7em; padding: .8em 1em; display: flex; flex-direction: column; gap: .35em; }
+.tile.focus { outline: .22em solid var(--accent); background: #1d2a4a; }
+.tile .tn { font-size: 1.15em; color: var(--tv-muted); font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; }
+.tile .tt { font-size: 1.5em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .ts { font-size: 1.15em; color: var(--tv-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .prog { height: .35em; border-radius: 1em; background: var(--tv-block); overflow: hidden; }
+.tile .prog i { display: block; height: 100%; background: var(--accent); }
+.tile .prog i.l { background: var(--live); }
+.split { display: grid; grid-template-columns: 1.75fr 1fr; gap: 1.6em; flex: 1; min-height: 0; }
+.pick { position: relative; min-height: 0; }
+.pick .art { position: absolute; inset: 0; font-size: 1.4em; }
+.rail { display: flex; flex-direction: column; gap: .9em; min-height: 0; }
+.rail .hub-h { font-size: 1.3em; }
+.item { display: grid; grid-template-columns: 11em 1fr; gap: 1em; align-items: center; background: var(--tv-panel); border-radius: .7em; padding: .6em; }
+.item .art { aspect-ratio: 16/9; font-size: .9em; }
+.item .it { font-size: 1.4em; font-weight: 600; }
+.item .is { font-size: 1.15em; color: var(--tv-muted); }
+.more { display: flex; justify-content: space-between; align-items: center; font-size: 1.3em; color: var(--tv-muted); }
+.more b { color: var(--tv-fg); }
+.mini { display: flex; gap: .8em; }
+.mini .tile { padding: .5em .8em; }
+.mini .tile .tt { font-size: 1.25em; }
+.center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.6em; }
+.center .chips { justify-content: center; font-size: 1.8em; }
+.big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4em; width: 100%; padding: 0 3em; }
+.cut { overflow: hidden; }
+.rate { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.rcard { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.rcard h3 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; }
+.rcard table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rcard td { padding: 4px 0; border-top: 1px solid var(--line); color: var(--muted); }
+.rcard td:last-child { text-align: right; color: var(--fg); font-weight: 600; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.pill.g { background: rgba(47,109,246,.16); color: var(--accent); }
+.pill.o { background: var(--line); color: var(--fg); }
+.pill.w { background: rgba(229,72,77,.16); color: var(--live); }
+.reco { border: 2px solid var(--accent); }
+
+/* Remote map + questions */
+.remote { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.key { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.key b { font-family: var(--font-display); font-weight: 700; }
+.key span { color: var(--muted); font-size: 14px; }
+.key b em { font-style: normal; color: var(--accent); }
+.q { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+.q ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+.q li + li { margin-top: 4px; }
+@media (max-width: 600px) { h1 { font-size: 1.6rem; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Layout options · Frame 2022, 16:9</div>
+    <h1>Guide Layout Options</h1>
+    <p class="lede">Five ways to present channels, drawn at the same scale with the same placeholder content so you can compare them. Scroll sideways on a phone. The comparison and recommendation are at the bottom.</p>
+  </header>
+
+  <!-- A -->
+  <section class="screen">
+    <div class="screen-head"><div class="eyebrow">Option A</div><h2>Full grid</h2></div>
+    <div class="scroll"><div class="tv"><div class="ui">
+      <div class="top"><span class="logo">GUIDE</span><div class="tabs"><span class="tab on">For You</span><span class="tab">Shows</span><span class="tab">Sports</span></div><span class="clock">7:42 PM</span></div>
+      <div class="guide" style="font-size:1.5em">
+        <span></span><span class="th now">Now 7:30</span><span class="th">8:00</span><span class="th">8:30</span><span class="th">9:00</span><span class="th">9:30</span><span class="th">10:00</span>
+        <div class="ch"><span class="n">101</span><span class="nm">Thriller Series</span></div><div class="p focus" style="grid-column: span 2"><span class="t">S2·E4 · resume</span><span class="chip">A</span></div><div class="p dim" style="grid-column: span 2"><span class="t">S2·E5</span></div><div class="p dim" style="grid-column: span 2"><span class="t">S2·E6</span></div>
+        <div class="ch"><span class="n">103</span><span class="nm">Comedy Sitcom</span></div><div class="p"><span class="t">S5·E9</span></div><div class="p dim"><span class="t">E10</span></div><div class="p dim"><span class="t">E11</span></div><div class="p dim"><span class="t">E12</span></div><div class="p dim" style="grid-column: span 2"><span class="t">E13 · E14</span></div>
+        <div class="ch"><span class="n">104</span><span class="nm">Cooking channel</span></div><div class="p" style="grid-column: span 6"><span class="t">Latest upload · then related</span><span class="chip">YouTube</span></div>
+        <div class="ch"><span class="n">110</span><span class="nm">Football</span></div><div class="p live" style="grid-column: span 3"><i class="dot"></i><span class="t">Home v Away · 63'</span></div><div class="p dim" style="grid-column: span 3"><span class="t">Post-match · Highlights</span></div>
+        <div class="ch"><span class="n">120</span><span class="nm">Streamer name</span></div><div class="p live" style="grid-column: span 6"><i class="dot"></i><span class="t">Live now · 12.4k watching</span><span class="chip">Twitch</span></div>
+        <div class="ch"><span class="n">105</span><span class="nm">New: Documentary</span></div><div class="p" style="grid-column: span 4"><span class="t">Mini-series E1 · 52 min</span></div><div class="p dim" style="grid-column: span 2"><span class="t">E2</span></div>
+      </div>
+    </div></div></div>
+    <ol class="notes">
+      <li><span class="pin">+</span><span><b>Most "channels of the old".</b> Shows what's on across every service, and works well for live games.</span></li>
+      <li><span class="pin">–</span><span><b>Dense for a sofa distance.</b> On-demand shows have no real time slots, so the time axis is partly invented.</span></li>
+    </ol>
+  </section>
+
+  <!-- B -->
+  <section class="screen">
+    <div class="screen-head"><div class="eyebrow">Option B</div><h2>Channel strip with big preview</h2></div>
+    <div class="scroll"><div class="tv"><div class="ui">
+      <div class="opt-top"><span class="logo">GUIDE</span><span class="chip">● You</span><span style="flex:1"></span><span class="clock">7:42 PM</span></div>
+      <div class="stage">
+        <div class="art">Full-width trailer / live preview</div>
+        <div class="overlay">
+          <span class="chip" style="align-self:flex-start">Tonight's pick</span>
+          <div class="ptitle" style="font-size:3.6em">Thriller Series · S2 E4</div>
+          <div class="pmeta"><span>48 min</span><span>Resumes at 23:10</span><span class="chip">Service A</span><span>Ch 101</span></div>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="tile focus"><div class="tn"><span>101</span><span class="chip">A</span></div><div class="tt">Thriller Series</div><div class="ts">Now · S2·E4</div><div class="prog"><i style="width:48%"></i></div></div>
+        <div class="tile"><div class="tn"><span>103</span><span class="chip">C</span></div><div class="tt">Comedy Sitcom</div><div class="ts">Now · S5·E9</div><div class="prog"><i style="width:20%"></i></div></div>
+        <div class="tile"><div class="tn"><span>104</span><span class="chip">YT</span></div><div class="tt">Cooking channel</div><div class="ts">Latest upload</div><div class="prog"><i style="width:0"></i></div></div>
+        <div class="tile"><div class="tn"><span>110</span><span class="livebadge" style="font-size:1em">LIVE</span></div><div class="tt">Football</div><div class="ts">Home v Away · 63'</div><div class="prog"><i class="l" style="width:70%"></i></div></div>
+        <div class="tile"><div class="tn"><span>120</span><span class="livebadge" style="font-size:1em">LIVE</span></div><div class="tt">Streamer name</div><div class="ts">12.4k watching</div><div class="prog"><i class="l" style="width:100%"></i></div></div>
+      </div>
+      <div class="legend"><span><b>◀▶</b> channel</span><span><b>▼</b> full guide</span><span><b>OK</b> watch</span></div>
+    </div></div></div>
+    <ol class="notes">
+      <li><span class="pin">+</span><span><b>Low density, fast surfing.</b> Large preview and one-line Now info. Instant feedback when you change channel.</span></li>
+      <li><span class="pin">–</span><span><b>Little overview.</b> Five channels in view and no sense of the evening ahead.</span></li>
+    </ol>
+  </section>
+
+  <!-- C -->
+  <section class="screen">
+    <div class="screen-head"><div class="eyebrow">Option C</div><h2>Shelves (rows by theme)</h2></div>
+    <div class="scroll"><div class="tv"><div class="ui cut">
+      <div class="opt-top"><span class="logo">HOME</span><span class="chip">● You</span><span style="flex:1"></span><span class="clock">7:42 PM</span></div>
+      <div class="hub-h"><span>Continue watching</span></div>
+      <div class="shelf">
+        <div class="card focus"><div class="art">Art</div><div class="ct">Thriller Series S2·E4</div><div class="cm"><span>25 min left</span><span class="chip">A</span></div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Comedy Sitcom S5·E9</div><div class="cm"><span>22 min</span><span class="chip">C</span></div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Cooking channel</div><div class="cm"><span>18 min</span><span class="chip">YT</span></div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Kids Cartoon</div><div class="cm"><span>11 min</span><span class="chip">B</span></div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Crime Drama S1·E7</div><div class="cm"><span>41 min</span><span class="chip">D</span></div></div>
+      </div>
+      <div class="hub-h"><span>Because you watched X</span><small>Picked for a weeknight</small></div>
+      <div class="shelf">
+        <div class="card"><div class="art">Art</div><div class="ct">New: Mini-series</div><div class="cm"><span>52 min</span><span class="chip">B</span></div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Stand-up Special</div><div class="cm"><span>58 min</span><span class="chip">A</span></div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Documentary</div><div class="cm"><span>1h 5m</span><span class="chip">YT</span></div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Workplace Comedy</div><div class="cm"><span>30 min</span><span class="chip">B</span></div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Panel Show</div><div class="cm"><span>45 min</span><span class="chip">D</span></div></div>
+      </div>
+      <div class="hub-h"><span>Live now</span></div>
+      <div class="shelf">
+        <div class="card"><div class="art">Art</div><div class="ct">Home v Away</div><div class="cm"><span class="livebadge" style="font-size:1em">LIVE</span><span class="chip">D</span></div></div>
+        <div class="card"><div class="art">Art</div><div class="ct">Streamer name</div><div class="cm"><span class="livebadge" style="font-size:1em">LIVE</span></div></div>
+      </div>
+    </div></div></div>
+    <ol class="notes">
+      <li><span class="pin">+</span><span><b>Best for discovery.</b> Familiar pattern, and each row can say why it's there.</span></li>
+      <li><span class="pin">–</span><span><b>No channels at all.</b> You lose the surf-and-land feel, and live items are one row among many.</span></li>
+    </ol>
+  </section>
+
+  <!-- D -->
+  <section class="screen">
+    <div class="screen-head"><div class="eyebrow">Option D</div><h2>Tonight-first hybrid</h2></div>
+    <div class="scroll"><div class="tv"><div class="ui">
+      <div class="opt-top"><span class="logo">TONIGHT</span><span class="chip">● You</span><span style="flex:1"></span><span class="clock">7:42 PM</span></div>
+      <div class="split">
+        <div class="pick">
+          <div class="art">Trailer preview</div>
+          <div class="overlay">
+            <span class="chip" style="align-self:flex-start">Tonight's pick · fits a weeknight</span>
+            <div class="ptitle" style="font-size:3.4em">Thriller Series · S2 E4</div>
+            <div class="pdesc" style="font-size:1.4em">Because you finished E3 last night and liked slow-burn mysteries · 48 min</div>
+            <div class="pbtns"><span class="btn">OK  Resume</span><span class="btn ghost">Another pick</span><span class="btn ghost">Mood…</span></div>
+          </div>
+        </div>
+        <div class="rail">
+          <div class="hub-h"><span>Continue</span><small>3 of 6</small></div>
+          <div class="item"><div class="art">Art</div><div><div class="it">Comedy Sitcom</div><div class="is">S5·E9 · 22 min</div></div></div>
+          <div class="item"><div class="art">Art</div><div><div class="it">Cooking channel</div><div class="is">New upload · 18 min</div></div></div>
+          <div class="item"><div class="art">Art</div><div><div class="it">Kids Cartoon</div><div class="is">Kids profile</div></div></div>
+        </div>
+      </div>
+      <div class="more"><div class="mini" style="flex:1"><div class="tile"><div class="tn"><span>110</span><span class="livebadge" style="font-size:1em">LIVE</span></div><div class="tt">Football</div></div><div class="tile"><div class="tn"><span>120</span><span class="livebadge" style="font-size:1em">LIVE</span></div><div class="tt">Streamer name</div></div><div class="tile"><div class="tn"><span>105</span><span>New</span></div><div class="tt">Documentary</div></div></div><span style="margin-left:2em"><b>▼</b> Full guide</span></div>
+    </div></div></div>
+    <ol class="notes">
+      <li><span class="pin">+</span><span><b>Decision made for you,</b> with the guide and live channels one press away. Fits a household with mixed habits.</span></li>
+      <li><span class="pin">–</span><span><b>Two systems to maintain.</b> The home view and the full guide both need design and testing.</span></li>
+    </ol>
+  </section>
+
+  <!-- E -->
+  <section class="screen">
+    <div class="screen-head"><div class="eyebrow">Option E</div><h2>Mood-first / lean-back</h2></div>
+    <div class="scroll"><div class="tv"><div class="ui">
+      <div class="opt-top"><span class="logo">TONIGHT</span><span class="chip">● You</span><span style="flex:1"></span><span class="clock">7:42 PM</span></div>
+      <div class="center">
+        <div class="title-xl" style="padding:0">What are you in the mood for?</div>
+        <div class="chips"><span class="mc">Cozy</span><span class="mc on">Laugh</span><span class="mc">Focus</span><span class="mc">Wind down</span><span class="mc">Thrilled</span></div>
+        <div class="chips"><span class="lbl">Time</span><span class="mc">20 min</span><span class="mc on">45 min</span><span class="mc">90 min</span><span class="mc">Movie</span></div>
+        <div class="big3">
+          <div class="card focus"><div class="art">Art</div><div class="ct">Comedy Sitcom S5·E9</div><div class="cr">Next in a show you're watching · 22 min</div></div>
+          <div class="card"><div class="art">Art</div><div class="ct">Stand-up Special</div><div class="cr">Because you watched X · 58 min</div></div>
+          <div class="card"><div class="art">Art</div><div class="ct">New: Workplace Comedy</div><div class="cr">Similar tone to Y · 30 min</div></div>
+        </div>
+        <div class="pbtns"><span class="btn ghost">Shuffle</span><span class="btn ghost">Show the guide</span></div>
+      </div>
+    </div></div></div>
+    <ol class="notes">
+      <li><span class="pin">+</span><span><b>Cuts choice paralysis.</b> Three picks, each with a reason. Matches Netflix's move toward mood-style requests.</span></li>
+      <li><span class="pin">–</span><span><b>Depends on recommendation quality.</b> A weak model makes this the worst option, and live and sports content sits in the background.</span></li>
+    </ol>
+  </section>
+
+  <section class="screen">
+    <div class="screen-head"><div class="eyebrow">Comparison</div><h2>How they compare</h2></div>
+    <div class="rate">
+      <div class="rcard"><h3>A · Full grid</h3><table>
+        <tr><td>Live sports</td><td><span class="pill g">Strong</span></td></tr>
+        <tr><td>On-demand shows</td><td><span class="pill o">OK</span></td></tr>
+        <tr><td>Discovery</td><td><span class="pill w">Weak</span></td></tr>
+        <tr><td>Sofa readability</td><td><span class="pill w">Dense</span></td></tr>
+        <tr><td>Build effort</td><td><span class="pill o">Medium</span></td></tr></table></div>
+      <div class="rcard"><h3>B · Channel strip</h3><table>
+        <tr><td>Live sports</td><td><span class="pill o">OK</span></td></tr>
+        <tr><td>On-demand shows</td><td><span class="pill g">Strong</span></td></tr>
+        <tr><td>Discovery</td><td><span class="pill o">OK</span></td></tr>
+        <tr><td>Sofa readability</td><td><span class="pill g">Strong</span></td></tr>
+        <tr><td>Build effort</td><td><span class="pill g">Low</span></td></tr></table></div>
+      <div class="rcard"><h3>C · Shelves</h3><table>
+        <tr><td>Live sports</td><td><span class="pill w">Weak</span></td></tr>
+        <tr><td>On-demand shows</td><td><span class="pill g">Strong</span></td></tr>
+        <tr><td>Discovery</td><td><span class="pill g">Strong</span></td></tr>
+        <tr><td>Sofa readability</td><td><span class="pill g">Strong</span></td></tr>
+        <tr><td>Build effort</td><td><span class="pill o">Medium</span></td></tr></table></div>
+      <div class="rcard reco"><h3>D · Tonight-first hybrid</h3><table>
+        <tr><td>Live sports</td><td><span class="pill g">Good</span></td></tr>
+        <tr><td>On-demand shows</td><td><span class="pill g">Strong</span></td></tr>
+        <tr><td>Discovery</td><td><span class="pill g">Strong</span></td></tr>
+        <tr><td>Sofa readability</td><td><span class="pill g">Strong</span></td></tr>
+        <tr><td>Build effort</td><td><span class="pill w">Higher</span></td></tr></table></div>
+      <div class="rcard"><h3>E · Mood-first</h3><table>
+        <tr><td>Live sports</td><td><span class="pill w">Weak</span></td></tr>
+        <tr><td>On-demand shows</td><td><span class="pill g">Strong</span></td></tr>
+        <tr><td>Discovery</td><td><span class="pill g">Strong, if model is good</span></td></tr>
+        <tr><td>Sofa readability</td><td><span class="pill g">Strong</span></td></tr>
+        <tr><td>Build effort</td><td><span class="pill w">Depends on model</span></td></tr></table></div>
+    </div>
+    <p class="lede" style="margin-top:4px">These ratings are my judgment, drawn from the research summarized in chat, not measured results. My suggestion is D as the home screen, using B as its channel strip, with A one press away for live sports.</p>
+  </section>
+</div>
+
+</body></html>
